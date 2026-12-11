@@ -22,12 +22,12 @@ def print_results(ranked_result, documents, query):
         if score < 1:
             break
 
-        doc     = documents[doc_id]
-        title   = doc["title"]
+        doc = documents[doc_id]
+        title = doc["title"]
         content = doc["content"].strip("\n")
-        trunc_t = title[:27] + "..." if len(title) > 30 else title 
+        trunc_t = title[:27] + "..." if len(title) > 30 else title
         trunc_c = content[:67] + "..." if len(content) > 70 else content
-        found  += 1
+        found += 1
         print(f"  {idx}. [score: {score:>2}] {trunc_t}")
         print(f"     {trunc_c}")
         if idx != len(documents):
@@ -42,12 +42,12 @@ def print_results(ranked_result, documents, query):
 def print_index_stats(word_count, documents):
     def words(doc):
         return sum(1 for _ in re.finditer(r"\b\w+\b", doc["content"]))
-        
+
     doc_count = len(documents)
     sum_words = sum(words(doc) for doc in documents.values())
     avg = round(sum_words / doc_count, 2) if doc_count > 0 else 0
 
-    print("\n" +line())
+    print("\n" + line())
     print("  📊 INDEX STATS")
     print(line())
     print(f"  Total words indexed: {word_count} words")
@@ -72,9 +72,9 @@ def print_all_docs(documents, doc_count):
         if max_results < 1:
             break
 
-        title   = doc["title"]
+        title = doc["title"]
         content = doc["content"].strip("\n")
-        trunc_t = title[:37] + "..." if len(title) > 40 else title 
+        trunc_t = title[:37] + "..." if len(title) > 40 else title
         trunc_c = content[:67] + "..." if len(content) > 70 else content
         max_results -= 1
         print(f"  {idx}. [{doc_id}] {trunc_t}")

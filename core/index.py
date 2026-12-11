@@ -7,7 +7,7 @@ class SearchIndex:
 
     def __init__(self) -> None:
         self._index = {}
-    
+
     @staticmethod
     def tokenize(text: str) -> list[str]:
         result = re.findall(r"\b\w+\b", text.lower())
@@ -22,7 +22,7 @@ class SearchIndex:
             text = doc["title"] + " " + doc["content"]
             for word in self.tokenize(text):
                 self._index[word].add(doc_id)
-    
+
     def search(self, query: str) -> set[str]:
         words = self.tokenize(query)
         if not words:

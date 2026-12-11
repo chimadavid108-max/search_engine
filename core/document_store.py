@@ -4,7 +4,7 @@ from exceptions import DocumentNotFoundError
 class DocumentStore:
 
     def __init__(self) -> None:
-        self.__docs   = {}
+        self.__docs = {}
 
     def add_document(self, doc_id: str, title: str, content: str) -> dict:
         if not title.strip() or not content.strip():

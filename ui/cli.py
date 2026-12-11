@@ -10,20 +10,20 @@ def run(data):
     print(line())
     print(f"  🔍 {APP_NAME.upper()}")
     print(line())
-        
+
     if not data:
         print("  ❌ No document found.")
         return
 
     doc_store = DocumentStore()
-    s_index   = SearchIndex()
+    s_index = SearchIndex()
 
     for doc_id, title, content in data:
         try:
             doc_store.add_document(doc_id, title, content)
         except ValueError as e:
             print(f"  ⚠️ Skipped '{doc_id}': {e}")
-    
+
     documents = doc_store.all_documents()
     docs_count = doc_store.documents_count()
 
@@ -48,7 +48,9 @@ def run(data):
             if choice in ("1", "2"):
                 query = input("  Query: ").strip()
                 doc_ids = (
-                    s_index.search(query) if choice == "1" else s_index.search_any(query)
+                    s_index.search(query)
+                    if choice == "1"
+                    else s_index.search_any(query)
                 )
                 ranked = s_index.rank_results(doc_ids, query, documents)
                 print_results(ranked, documents, query)
@@ -68,4 +70,3 @@ def run(data):
 
         except (ValueError, DocumentNotFoundError) as e:
             print(f"  ❌ {e}")
-
